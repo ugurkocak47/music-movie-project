@@ -28,6 +28,18 @@ namespace WebAPI.Controllers
             return Ok(new { success = result.Success, messages = result.Messages });
         }
 
+        [HttpPost("addexisting/{id}")]
+        public async Task<IActionResult> AddToExistingPlaylist(Guid id, CreatePlaylistDto playlistDto)
+        {
+            var result = await _playlistService.AddToExistingPlaylist(id, playlistDto);
+            if (!result.Success)
+            {
+                return BadRequest(result.Messages);
+            }
+
+            return Ok(new { success = result.Success, messages = result.Messages });
+        }
+
         [HttpPut]
         public async Task<IActionResult> UpdatePlaylist(UpdatePlaylistDto playlistDto)
         {

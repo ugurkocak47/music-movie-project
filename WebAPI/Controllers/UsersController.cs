@@ -9,6 +9,7 @@ namespace WebAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = "member")]
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
@@ -18,6 +19,7 @@ namespace WebAPI.Controllers
             _userService = userService;
         }
         
+        [AllowAnonymous]
         [HttpPost("register")]
         public async Task<IActionResult> RegisterAsync(RegisterUserDto userDto)
         {
@@ -29,6 +31,7 @@ namespace WebAPI.Controllers
             return Ok(new { success = result.Success, messages = result.Messages });
         }
 
+        [AllowAnonymous]
         [HttpPost("login")]
         public async Task<IActionResult> LoginAsync(LoginUserDto userDto)
         {
@@ -85,7 +88,7 @@ namespace WebAPI.Controllers
             return Ok(new { success = result.Success, messages = result.Messages, data = result.Data });
         }
 
-
+        [AllowAnonymous]
         [HttpPost("forgotpassword")]
         public async Task<IActionResult> SendPasswordResetLinkAsync(UserForgotPasswordDto userDto)
         {
@@ -96,7 +99,8 @@ namespace WebAPI.Controllers
             }
             return Ok(new { success = result.Success, messages = result.Messages });
         }
-
+        
+        [AllowAnonymous]
         [HttpPost("resetpassword")]
         public async Task<IActionResult> ResetUserPasswordAsync([FromQuery] Guid userId, [FromQuery] string token, [FromBody] UserResetPasswordDto userDto)
         {
@@ -108,6 +112,7 @@ namespace WebAPI.Controllers
             return Ok(new { success = result.Success, messages = result.Messages });
         }
 
+        [Authorize(Roles = "admin")]
         [HttpGet("getallusers")]
         public async Task<IActionResult> GetAllUsersAsync()
         {

@@ -85,7 +85,7 @@ namespace WebAPI.Areas.Admin.Controllers
             return Ok(new { success = result.Success, messages = result.Messages, data = result.Data });
         }
         
-        [Authorize(Roles = "member")]
+        [AllowAnonymous]
         [HttpGet("getmoviesbycategory/{id}")]
         public async Task<IActionResult> GetMoviesByCategory(Guid id)
         {

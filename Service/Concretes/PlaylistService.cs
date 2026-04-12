@@ -250,7 +250,19 @@ public class PlaylistService:IPlaylistService
 
     public async Task<IResult> AddToExistingPlaylist(Guid playlistId,CreatePlaylistDto playlistDto)
     {
-        var playlist = await Current.FirstOrDefaultAsync(p => p.Id == playlistId);
+        if (playlistDto == null)
+        {
+            return new ErrorResult("Playlist payload is required.");
+        }
+
+        if (playlistDto.MusicIds == null || playlistDto.MusicIds.Count == 0)
+        {
+            return new ErrorResult("Music IDs are required.");
+        }
+
+        var playlist = await _dbContext.Playlists
+            .Include(p => p.Musics)
+            .FirstOrDefaultAsync(p => p.Id == playlistId);
         if (playlist == null)
         {
             return new ErrorResult("Playlist not found.");
@@ -260,6 +272,8 @@ public class PlaylistService:IPlaylistService
         {
             return new ErrorResult("Playlist movies do not match.");
         }
+
+        playlist.Musics ??= new List<Music>();
         
         // Fetch and add new musics
         foreach (var musicId in playlistDto.MusicIds)

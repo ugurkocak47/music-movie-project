@@ -9,7 +9,7 @@ namespace WebAPI.Areas.Admin.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    
+
     [Authorize(Roles = "admin")]
     [Area("Admin")]
     public class MovieCategoriesController : ControllerBase
@@ -27,7 +27,7 @@ namespace WebAPI.Areas.Admin.Controllers
             var result = await _movieCategoryService.CreateMovieCategoryAsync(movieDto);
             if (!result.Success)
             {
-               return BadRequest(new { success = result.Success, messages = result.Messages });
+                return BadRequest(new { success = result.Success, messages = result.Messages });
             }
 
             return Ok(new { success = result.Success, messages = result.Messages });
@@ -58,7 +58,9 @@ namespace WebAPI.Areas.Admin.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAllMovies()
+        [AllowAnonymous]
+
+    public async Task<IActionResult> GetAllMovies()
         {
             var result = await _movieCategoryService.GetAllMovieCategoriesAsync();
             if (!result.Success)
