@@ -15,5 +15,6 @@ namespace DTO.AppUsers
         public bool Gender { get; set; }
         public string? Name { get; set; }
         public string? Surname { get; set; }
+        public DateTime CreatedDate { get; set; }
     }
 }
