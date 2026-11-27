@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace WebAPI.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -33,7 +33,6 @@ namespace WebAPI.Migrations
                     Name = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     Surname = table.Column<string>(type: "nvarchar(250)", maxLength: 250, nullable: false),
                     Gender = table.Column<bool>(type: "bit", nullable: false),
-                    BirthDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -59,6 +58,44 @@ namespace WebAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "MovieCategories",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MovieCategories", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MovieCategoryLinks",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    MovieId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MovieCategoryLinks", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Movies",
                 columns: table => new
                 {
@@ -66,10 +103,11 @@ namespace WebAPI.Migrations
                     TmdbId = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     OriginalTitle = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    NormalizedTitle = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     ReleaseDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     PosterPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Rating = table.Column<double>(type: "float", nullable: false),
+                    Rating = table.Column<float>(type: "real", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -83,6 +121,44 @@ namespace WebAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "MusicCategories",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MusicCategories", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MusicCategoryLinks",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    MusicId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
+                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MusicCategoryLinks", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Musics",
                 columns: table => new
                 {
@@ -93,6 +169,7 @@ namespace WebAPI.Migrations
                     AlbumName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     SpotifyUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     PreviewUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    AlbumImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     DurationMs = table.Column<int>(type: "int", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
@@ -213,13 +290,17 @@ namespace WebAPI.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "MovieCategories",
+                name: "Playlists",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    PlaylistName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    MovieId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    MovieId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    IsPublic = table.Column<bool>(type: "bit", nullable: false),
+                    FavoriteCount = table.Column<int>(type: "int", nullable: false),
+                    AppUserId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
                     CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
@@ -229,43 +310,66 @@ namespace WebAPI.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MovieCategories", x => x.Id);
+                    table.PrimaryKey("PK_Playlists", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_MovieCategories_Movies_MovieId",
+                        name: "FK_Playlists_Movies_MovieId",
                         column: x => x.MovieId,
                         principalTable: "Movies",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Playlists_asp_net_users_AppUserId",
+                        column: x => x.AppUserId,
+                        principalTable: "asp_net_users",
                         principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
-                name: "MusicCategories",
+                name: "movie_category_music_category",
                 columns: table => new
                 {
-                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    MovieCategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    MusicId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    UpdatedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    CreatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    UpdatedBy = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    DeletedDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
+                    MovieCategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    MusicCategoryId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MusicCategories", x => x.Id);
+                    table.PrimaryKey("PK_movie_category_music_category", x => new { x.MovieCategoryId, x.MusicCategoryId });
                     table.ForeignKey(
-                        name: "FK_MusicCategories_MovieCategories_MovieCategoryId",
+                        name: "FK_movie_category_music_category_MovieCategories_MovieCategoryId",
                         column: x => x.MovieCategoryId,
                         principalTable: "MovieCategories",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_MusicCategories_Musics_MusicId",
+                        name: "FK_movie_category_music_category_MusicCategories_MusicCategoryId",
+                        column: x => x.MusicCategoryId,
+                        principalTable: "MusicCategories",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "playlist_musics",
+                columns: table => new
+                {
+                    PlaylistId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    MusicId = table.Column<Guid>(type: "uniqueidentifier", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_playlist_musics", x => new { x.PlaylistId, x.MusicId });
+                    table.ForeignKey(
+                        name: "FK_playlist_musics_Musics_MusicId",
                         column: x => x.MusicId,
                         principalTable: "Musics",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_playlist_musics_Playlists_PlaylistId",
+                        column: x => x.PlaylistId,
+                        principalTable: "Playlists",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
@@ -308,19 +412,24 @@ namespace WebAPI.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_MovieCategories_MovieId",
-                table: "MovieCategories",
-                column: "MovieId");
+                name: "IX_movie_category_music_category_MusicCategoryId",
+                table: "movie_category_music_category",
+                column: "MusicCategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_MusicCategories_MovieCategoryId",
-                table: "MusicCategories",
-                column: "MovieCategoryId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_MusicCategories_MusicId",
-                table: "MusicCategories",
+                name: "IX_playlist_musics_MusicId",
+                table: "playlist_musics",
                 column: "MusicId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Playlists_AppUserId",
+                table: "Playlists",
+                column: "AppUserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Playlists_MovieId",
+                table: "Playlists",
+                column: "MovieId");
         }
 
         /// <inheritdoc />
@@ -342,22 +451,37 @@ namespace WebAPI.Migrations
                 name: "asp_net_user_tokens");
 
             migrationBuilder.DropTable(
-                name: "MusicCategories");
+                name: "movie_category_music_category");
+
+            migrationBuilder.DropTable(
+                name: "MovieCategoryLinks");
+
+            migrationBuilder.DropTable(
+                name: "MusicCategoryLinks");
+
+            migrationBuilder.DropTable(
+                name: "playlist_musics");
 
             migrationBuilder.DropTable(
                 name: "asp_net_roles");
 
             migrationBuilder.DropTable(
-                name: "asp_net_users");
+                name: "MovieCategories");
 
             migrationBuilder.DropTable(
-                name: "MovieCategories");
+                name: "MusicCategories");
 
             migrationBuilder.DropTable(
                 name: "Musics");
 
             migrationBuilder.DropTable(
+                name: "Playlists");
+
+            migrationBuilder.DropTable(
                 name: "Movies");
+
+            migrationBuilder.DropTable(
+                name: "asp_net_users");
         }
     }
 }

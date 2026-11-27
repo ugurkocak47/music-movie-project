@@ -1,5 +1,6 @@
 using DTO.AutoMapper.Movies;
 using Entity;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WebAPI.Extensions;
 
@@ -42,7 +43,22 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+using (var scope = app.Services.CreateScope())
+{
 
+    var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await dbContext.Database.MigrateAsync();
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<AppRole>>();
+    if (await roleManager.RoleExistsAsync("member")==false)
+    {
+        await roleManager.CreateAsync(new AppRole(){Name = "member",});
+    }
+
+    if (await roleManager.RoleExistsAsync("admin") == false)
+    {
+        await roleManager.CreateAsync(new AppRole(){Name = "admin"});
+    }  
+}
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {

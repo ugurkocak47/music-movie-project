@@ -1,0 +1,33 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2019-latest
+    container_name: mssql
+    environment:
+      SA_PASSWORD: ${DB_PASSWORD}
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$SA_PASSWORD\" -C -Q \"SELECT 1\" -b"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+  api:
+    build: .
+    container_name: music-movie-api
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: "Server=mssql,1433;Database=MovieMusicDb;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;"
+      ExternalApis__TmdbApiKey: ${TMDB_API_KEY}
+      ExternalApis__SpotifyClientId: ${SPOTIFY_CLIENT_ID}
+      ExternalApis__SpotifyClientSecret: ${SPOTIFY_CLIENT_SECRET}
+    depends_on:
+      mssql:
+        condition: service_healthy
+volumes:
+  mssql-data:
